@@ -1,9 +1,4 @@
-// npm i nodemon -D // пакет для запуска сервера без перезагрузок страицы с установкой зависимости для разработки
-// npm install express --save // фреймворк для ускорения
-// npm i ejs // для работы с шаблонами html
-
 const path = require("path");
-// const basePath = path.join(__dirname, "pages");
 const express = require("express");
 const chalk = require("chalk");
 const {
@@ -28,9 +23,8 @@ app.use(
 app.use(express.json());
 
 app.get("/", async (req, res) => {
-  // res.sendFile(path.join(basePath, "index.html")); // при установке ejs не нужно писать это
   res.render("index", {
-    title: "Express App", // передаем данные вторым аргументом
+    title: "Express App",
     notes: await getNotes(),
     created: false,
   });

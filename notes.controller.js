@@ -3,12 +3,8 @@ const path = require("path");
 const chalk = require("chalk");
 
 const notesPath = path.join(__dirname, "db.json");
-// __dirname глобальаня константа для NodeJS нашего проекта
-// второй аргумент весь путь для нужного файла
-// console.log(notesPath); // node notes.controller.js // C:\Users\User\Desktop\Lesson\backend\Новая папка\Вводный\Вводный проект\db.json
 
 async function addNote(title) {
-  //   const notes = require("./db.json");
   const notes = await getNotes();
 
   const note = {
@@ -24,14 +20,6 @@ async function addNote(title) {
 }
 
 async function getNotes() {
-  //   return require(notesPath);
-
-  //   const buffer = await fs.readFile(notesPath);
-  //   console.log(notes); // node notes.controller.js // <Buffer 5b 7b 22 74 69 74 6c 65 22 3a 22 48 65 6c 6c 6f 22 2c 22 69 64 22 3a 22 31 37 37 34 33 34 32 37 37 30 31 32 30 22 7d 2c 7b 22 74 69 74 6c 65 22 3a 22 ... 35 more bytes>
-  //   const notes = Buffer.from(buffer).toString("utf-8");
-  // const notes = await fs.readFile(notesPath, { encoding: "utf-8" });
-  // console.log(JSON.parse(notes)); // [ { title: 'Hello', id: '1774342770120' }, { title: 'FromConsole', id: '1774342791758' } ]
-  //   или можно сразу написать:
   const notes = await fs.readFile(notesPath, { encoding: "utf-8" });
   return Array.isArray(JSON.parse(notes)) ? JSON.parse(notes) : [];
 }

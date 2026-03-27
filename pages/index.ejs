@@ -19,7 +19,7 @@
   </head>
   <body>
     <% if (created) {%>
-    <div class="alert alert-success">Note has been created!</div>
+      <div class="alert alert-success">Note has been created!</div>
     <% } %>
 
     <div class="container">
@@ -34,27 +34,27 @@
       </form>
 
       <% if (notes.length) { %>
-      <div class="card">
-        <ul class="list-group">
-          <% for (let i = 0; i < notes.length; i++) { %>
-          <li
-            class="list-group-item d-flex justify-content-between align-items-center"
-          >
-            <span>
-              <%= notes[i].title %>
-            </span>
-          
-            <div>
-              <div class="button btn btn-primary" data-type="update" data-id="<%= notes[i].id %>"" >Update</div>
-              <div class="button btn btn-danger" data-type="remove" data-id="<%= notes[i].id %>"" >&times</div>
-            </div>
-              
-          </li>
-          <% } %>
-        </ul>
-      </div>
+        <div class="card">
+          <ul class="list-group">
+            <% for (let i = 0; i < notes.length; i++) { %>
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <span>
+                <%= notes[i].title %>
+              </span>
+            
+              <span>
+                <div class="update button btn btn-primary" data-type="update" data-id="<%= notes[i].id %>"" >Update</div>
+                <div class="remove button btn btn-danger" data-type="remove" data-id="<%= notes[i].id %>"" >&times</div>
+              </span>
+                
+            </li>
+            <% } %>
+          </ul>
+        </div>
       <% } else { %>
-          <p>No notes</p>
+        <p>No notes</p>
       <% } %>
     </div>
   </body>
